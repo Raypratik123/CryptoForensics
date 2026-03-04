@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoForensics Toolkit | Text Encryption &amp; Decryption</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">&#128274;</span>
+                    <div>
+                        <h1>CryptoForensics</h1>
+                        <span class="version">v2.0 | CSDF Research</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="nav-item active" data-section="home" style="margin:8px 12px 4px;border-radius:8px;background:rgba(80,70,229,0.12);">
+                <span class="nav-icon">&#127968;</span>
+                <span>Home</span>
+            </button>
+
+            <div class="nav-section">
+                <div class="nav-label">ENCRYPTION</div>
+                <button class="nav-item" data-section="symmetric">
+                    <span class="nav-icon">&#128272;</span>
+                    <span>Symmetric Encryption</span>
+                </button>
+                <button class="nav-item" data-section="hybrid">
+                    <span class="nav-icon">&#128256;</span>
+                    <span>Hybrid (AES+RSA)</span>
+                </button>
+                <button class="nav-item" data-section="rsa">
+                    <span class="nav-icon">&#128273;</span>
+                    <span>RSA Asymmetric</span>
+                </button>
+                <button class="nav-item" data-section="classical">
+                    <span class="nav-icon">&#128220;</span>
+                    <span>Classical Ciphers</span>
+                </button>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">ANALYSIS</div>
+                <button class="nav-item" data-section="hashing">
+                    <span class="nav-icon">&#128196;</span>
+                    <span>Cryptographic Hashing</span>
+                </button>
+                <button class="nav-item" data-section="password">
+                    <span class="nav-icon">&#128274;</span>
+                    <span>Password Analyzer</span>
+                </button>
+                <button class="nav-item" data-section="frequency">
+                    <span class="nav-icon">&#128202;</span>
+                    <span>Frequency Analysis</span>
+                </button>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">FORENSICS</div>
+                <button class="nav-item" data-section="steganography">
+                    <span class="nav-icon">&#128444;</span>
+                    <span>Steganography</span>
+                </button>
+                <button class="nav-item" data-section="file-encrypt">
+                    <span class="nav-icon">&#128194;</span>
+                    <span>File Encryption</span>
+                </button>
+                <button class="nav-item" data-section="audit">
+                    <span class="nav-icon">&#128203;</span>
+                    <span>Audit Log</span>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="nav-label">REFERENCE</div>
+                <button class="nav-item" data-section="guide">
+                    <span class="nav-icon">&#128214;</span>
+                    <span>Testing Guide</span>
+                </button>
+                <button class="nav-item" data-section="learn">
+                    <span class="nav-icon">&#127891;</span>
+                    <span>Learn & Compare</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- ==================== HOME / ABOUT ==================== -->
+            <section id="home" class="section active">
+
+                <!-- ===== HERO ===== -->
+                <div class="home-hero">
+                    <div class="home-hero-overlay"></div>
+
+                    <!-- Top nav inside hero -->
+                    <div class="home-hero-nav">
+                        <div class="home-hero-logo">
+                            <span class="hero-logo-icon">&#128274;</span>
+                            <span class="hero-logo-text">CryptoForensics</span>
+                            <span class="hero-logo-tag">TOOLKIT</span>
+                        </div>
+                        <div class="home-hero-nav-links">
+                            <a href="#" class="home-nav-link" onclick="event.preventDefault();document.getElementById('home-about-section').scrollIntoView({behavior:'smooth'})">
+                                <span class="nav-link-icon">&#128712;</span> About
+                            </a>
+                            <a href="#" class="home-nav-link" onclick="event.preventDefault();document.querySelector('[data-section=guide]').click()">
+                                <span class="nav-link-icon">&#128214;</span> Guide
+                            </a>
+                            <a href="#" class="home-nav-link" onclick="event.preventDefault();document.querySelector('[data-section=learn]').click()">
+                                <span class="nav-link-icon">&#127891;</span> Learn
+                            </a>
+                            <a href="#" class="home-nav-link home-nav-cta" onclick="event.preventDefault();document.querySelector('[data-section=symmetric]').click()">
+                                &#9889; Get Started
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Two-column hero -->
+                    <div class="home-hero-grid">
+                        <div class="home-hero-left">
+                            <div class="home-hero-badge">&#9889; CSDF Research Project &mdash; 2026</div>
+                            <h1 class="home-hero-title">Text Encryption &amp; Decryption Using Cryptographic Algorithms</h1>
+                            <p class="home-hero-sub">A comprehensive toolkit built with industry-standard cryptographic libraries for encryption, cryptanalysis, and digital forensics. All data is processed server-side using AES-256-GCM, RSA-2048, and other well-known algorithms &mdash; nothing is sent to third-party services.</p>
+                            <div class="home-hero-actions">
+                                <button class="home-btn home-btn-primary" onclick="document.querySelector('[data-section=symmetric]').click()">
+                                    &#9889; Start Encrypting
+                                </button>
+                                <button class="home-btn home-btn-outline" onclick="document.querySelector('[data-section=guide]').click()">
+                                    &#128274; Read the Guide
+                                </button>
+                            </div>
+                        </div>
+                        <div class="home-hero-right">
+                            <div class="home-hero-card">
+                                <div class="home-hero-card-header">&#128272; Encryption Overview</div>
+                                <div class="home-hero-card-row"><span class="hc-label">Algorithm</span><span class="hc-value">AES-256-GCM</span></div>
+                                <div class="home-hero-card-row"><span class="hc-label">Key Size</span><span class="hc-value">256-bit</span></div>
+                                <div class="home-hero-card-row"><span class="hc-label">Mode</span><span class="hc-value">Authenticated</span></div>
+                                <div class="home-hero-card-row"><span class="hc-label">Key Derivation</span><span class="hc-value">PBKDF2 (600K)</span></div>
+                                <div class="home-hero-card-status">&#9989; Follows NIST SP 800-38D</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Tech tags bar ===== -->
+                <div class="home-tech-bar">
+                    <span>Python</span><span>Flask</span><span>AES-256-GCM</span><span>RSA-2048</span><span>ChaCha20</span><span>PBKDF2</span><span>HMAC-SHA256</span><span>LSB Stego</span><span>BLAKE2b</span>
+                </div>
+
+                <!-- ===== Stats ribbon ===== -->
+                <div class="home-stats">
+                    <div class="home-stat">
+                        <div class="home-stat-icon">&#128736;</div>
+                        <div class="home-stat-num">16+</div>
+                        <div class="home-stat-label">Algorithms</div>
+                    </div>
+                    <div class="home-stat">
+                        <div class="home-stat-icon">&#128268;</div>
+                        <div class="home-stat-num">26</div>
+                        <div class="home-stat-label">API Endpoints</div>
+                    </div>
+                    <div class="home-stat">
+                        <div class="home-stat-icon">&#9881;</div>
+                        <div class="home-stat-num">9</div>
+                        <div class="home-stat-label">Engine Modules</div>
+                    </div>
+                    <div class="home-stat">
+                        <div class="home-stat-icon">&#128269;</div>
+                        <div class="home-stat-num">5</div>
+                        <div class="home-stat-label">Steganalysis Tests</div>
+                    </div>
+                    <div class="home-stat">
+                        <div class="home-stat-icon">&#9989;</div>
+                        <div class="home-stat-num">NIST</div>
+                        <div class="home-stat-label">SP 800-63B</div>
+                    </div>
+                </div>
+
+                <!-- ===== Banner ===== -->
+                <div class="home-banner">
+                    <div class="home-banner-overlay"></div>
+                    <div class="home-banner-content">
+                        <h2>Encrypt &amp; Decrypt Text Online</h2>
+                        <p>Encrypt and decrypt any sensitive text or string with this toolkit. All processing is done server-side using AES-256-GCM, RSA-2048, and other NIST-referenced cryptographic algorithms.</p>
+                        <button class="home-btn home-btn-banner" onclick="document.querySelector('[data-section=symmetric]').click()">&#128272; Start Encrypting</button>
+                    </div>
+                </div>
+
+                <!-- ===== Tabbed feature showcase ===== -->
+                <div class="home-features">
+                    <h2 class="home-section-title">Explore Features</h2>
+                    <p class="home-section-sub">Click a category to preview, then hit the button to jump straight in.</p>
+
+                    <div class="home-tabs">
+                        <button class="home-tab active" data-home-tab="encryption">&#128272; Encryption</button>
+                        <button class="home-tab" data-home-tab="analysis">&#128202; Analysis</button>
+                        <button class="home-tab" data-home-tab="forensics">&#128270; Forensics</button>
+                    </div>
+
+                    <!-- Encryption tab -->
+                    <div class="home-tab-panel active" id="home-panel-encryption">
+                        <div class="home-feature-grid">
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=symmetric]').click()">
+                                <div class="home-feature-icon" style="background:var(--primary-bg);color:var(--primary);">&#128272;</div>
+                                <h4>Symmetric Encryption</h4>
+                                <p>AES-256-GCM, ChaCha20-Poly1305 &amp; Fernet with PBKDF2 key derivation (600K iterations).</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=hybrid]').click()">
+                                <div class="home-feature-icon" style="background:var(--accent-teal-bg);color:var(--accent-teal);">&#128256;</div>
+                                <h4>Hybrid Encryption</h4>
+                                <p>AES-256 + RSA combined — the same scheme used in TLS/HTTPS for real-world secure communication.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=rsa]').click()">
+                                <div class="home-feature-icon" style="background:var(--accent-orange-bg);color:var(--accent-orange);">&#128273;</div>
+                                <h4>RSA Asymmetric</h4>
+                                <p>2048/4096-bit RSA with OAEP padding and PSS signatures for public-key cryptography.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=classical]').click()">
+                                <div class="home-feature-icon" style="background:var(--accent-rose-bg);color:var(--accent-rose);">&#128220;</div>
+                                <h4>Classical Ciphers</h4>
+                                <p>Caesar, Vigen&egrave;re, Rail Fence &amp; Atbash with brute force attack demonstrations.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis tab -->
+                    <div class="home-tab-panel" id="home-panel-analysis">
+                        <div class="home-feature-grid">
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=hashing]').click()">
+                                <div class="home-feature-icon" style="background:var(--accent-blue-bg);color:var(--accent-blue);">&#128196;</div>
+                                <h4>Cryptographic Hashing</h4>
+                                <p>Compare SHA-256, SHA-512, SHA3-256, BLAKE2b, SHA-1 &amp; MD5 side-by-side with integrity verification.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=password]').click()">
+                                <div class="home-feature-icon" style="background:var(--green-bg);color:var(--green);">&#128274;</div>
+                                <h4>Password Analyzer</h4>
+                                <p>NIST SP 800-63B compliant strength analysis with entropy calculation and crack-time estimates.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=frequency]').click()">
+                                <div class="home-feature-icon" style="background:var(--amber-bg);color:var(--amber);">&#128202;</div>
+                                <h4>Frequency Analysis</h4>
+                                <p>Letter-frequency distribution with English language comparison for breaking substitution ciphers.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=classical]').click()">
+                                <div class="home-feature-icon" style="background:var(--red-bg);color:var(--red);">&#128163;</div>
+                                <h4>Brute Force Attacks</h4>
+                                <p>Live demonstrations of brute force on Caesar, Vigen&egrave;re, Rail Fence &amp; Atbash ciphers.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forensics tab -->
+                    <div class="home-tab-panel" id="home-panel-forensics">
+                        <div class="home-feature-grid">
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=steganography]').click()">
+                                <div class="home-feature-icon" style="background:var(--primary-bg);color:var(--primary);">&#128444;</div>
+                                <h4>Steganography</h4>
+                                <p>Hide &amp; extract secret messages inside images using LSB technique + multi-method steganalysis detection.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=file-encrypt]').click()">
+                                <div class="home-feature-icon" style="background:var(--accent-teal-bg);color:var(--accent-teal);">&#128194;</div>
+                                <h4>File Encryption</h4>
+                                <p>AES-256-GCM file encryption for secure evidence handling and digital forensics workflows.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=audit]').click()">
+                                <div class="home-feature-icon" style="background:var(--accent-orange-bg);color:var(--accent-orange);">&#128203;</div>
+                                <h4>Audit Log</h4>
+                                <p>Hash-chain logging (similar to blockchain) — every operation is recorded with tamper-evident integrity verification.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                            <div class="home-feature-card" onclick="document.querySelector('[data-section=learn]').click()">
+                                <div class="home-feature-icon" style="background:var(--accent-rose-bg);color:var(--accent-rose);">&#127891;</div>
+                                <h4>Learn &amp; Compare</h4>
+                                <p>Educational comparison of all algorithms — security levels, key sizes, and forensic applications.</p>
+                                <span class="home-feature-link">Open &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== About + How It Works + Tools Used Together (combined 2-col) ===== -->
+                <div class="home-about-tools" id="home-about-section">
+                    <!-- Left column: About + How It Works stacked -->
+                    <div class="home-about-left">
+                        <div class="home-about-card">
+                            <h2 class="home-section-title" style="text-align:left;margin-bottom:16px;">About This Toolkit</h2>
+                            <p>This online toolkit provides encryption and decryption of any text using multiple cryptographic algorithms. Unlike simple online tools, CryptoForensics Toolkit processes everything <strong>server-side</strong> &mdash; your data is never sent to any third-party service.</p>
+                            <p>You can use the <strong>AES-256 Symmetric Encryption</strong> tool for text encryption, the <strong>RSA tool</strong> for public-key cryptography, or the <strong>Hybrid Encryption</strong> tool that combines both &mdash; similar to how HTTPS works in real browsers.</p>
+                            <p>For digital forensics, use the <strong>Steganography</strong> module to hide data in images, the <strong>Steganalysis</strong> detector to uncover hidden payloads, and the <strong>Audit Log</strong> for tamper-evident, hash-chain-based evidence trails.</p>
+                        </div>
+
+                        <div class="home-how-card">
+                            <h3 class="home-how-title">&#9881; How It Works</h3>
+                            <div class="home-how-steps">
+                                <div class="home-how-step">
+                                    <div class="home-how-num">1</div>
+                                    <div>
+                                        <h4>Choose a Tool</h4>
+                                        <p>Pick from 9 encryption, analysis, and forensic modules in the sidebar.</p>
+                                    </div>
+                                </div>
+                                <div class="home-how-step">
+                                    <div class="home-how-num">2</div>
+                                    <div>
+                                        <h4>Enter Your Data</h4>
+                                        <p>Type text, upload a file, or select an image — each tool has tailored inputs.</p>
+                                    </div>
+                                </div>
+                                <div class="home-how-step">
+                                    <div class="home-how-num">3</div>
+                                    <div>
+                                        <h4>Get Results</h4>
+                                        <p>Instant output with forensic metadata, security ratings, and copy-to-clipboard.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right column: Tools Used Together -->
+                    <div class="home-tools-right">
+                        <h3 style="color:var(--accent-orange);font-size:16px;font-weight:700;margin-bottom:16px;">&#9889; Tools Used Together</h3>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=symmetric]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> AES Online Encrypt &amp; Decrypt
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=rsa]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> Online RSA Encrypt &amp; Decrypt
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=hybrid]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> Hybrid AES+RSA Encryption
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=hashing]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> SHA-256 / BLAKE2b Hashing
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=steganography]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> Image Steganography Tool
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=file-encrypt]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> Online File Encryption Tool
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=password]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> Password Strength Analyzer
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=classical]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> Classical Cipher Attacks
+                        </div>
+                        <div class="home-tool-link" onclick="document.querySelector('[data-section=frequency]').click()">
+                            <span class="home-tool-arrow">&#10095;</span> Frequency Analysis
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Footer ===== -->
+                <div class="home-footer">
+                    <p>Built for <strong>Cyber Security &amp; Digital Forensics</strong> academic research</p>
+                    <p class="home-footer-dim">CryptoForensics Toolkit v2.0 &middot; Python &middot; Flask &middot; REST API &middot; 2026</p>
+                </div>
+
+            </section>
+
+            <!-- ==================== SYMMETRIC ENCRYPTION ==================== -->
+            <section id="symmetric" class="section">
+                <div class="section-header">
+                    <h2>Symmetric Encryption</h2>
+                    <p>Password-based encryption using industry-standard AEAD ciphers</p>
+                </div>
+
+                <div class="card">
+                    <div class="algo-selector">
+                        <label>Algorithm</label>
+                        <div class="radio-group">
+                            <label class="radio-card active" data-algo="aes-gcm">
+                                <input type="radio" name="sym-algo" value="aes-gcm" checked>
+                                <span class="radio-title">AES-256-GCM</span>
+                                <span class="radio-desc">NIST Standard | TLS 1.3</span>
+                                <span class="badge badge-high">HIGH</span>
+                            </label>
+                            <label class="radio-card" data-algo="chacha20">
+                                <input type="radio" name="sym-algo" value="chacha20">
+                                <span class="radio-title">ChaCha20-Poly1305</span>
+                                <span class="radio-desc">Google | WireGuard</span>
+                                <span class="badge badge-high">HIGH</span>
+                            </label>
+                            <label class="radio-card" data-algo="fernet">
+                                <input type="radio" name="sym-algo" value="fernet">
+                                <span class="radio-title">Fernet</span>
+                                <span class="radio-desc">AES-128-CBC + HMAC</span>
+                                <span class="badge badge-high">HIGH</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Plaintext</label>
+                        <textarea id="sym-plaintext" placeholder="Enter text to encrypt..." rows="4"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password / Secret Key</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="sym-password" placeholder="Enter a strong password...">
+                            <button class="toggle-password" onclick="togglePassword('sym-password', this)">&#128065;</button>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="symmetricEncrypt()">
+                            <span>&#128274;</span> Encrypt
+                        </button>
+                        <button class="btn btn-success" onclick="symmetricDecrypt()">
+                            <span>&#128275;</span> Decrypt
+                        </button>
+                    </div>
+
+                    <div id="sym-result" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- ==================== HYBRID ENCRYPTION ==================== -->
+            <section id="hybrid" class="section">
+                <div class="section-header">
+                    <h2>Hybrid Encryption (AES-256 + RSA-2048)</h2>
+                    <p>Industry-standard approach used in TLS, PGP, and SSH</p>
+                </div>
+
+                <div class="info-banner">
+                    <span>&#9432;</span>
+                    <div>
+                        <strong>How it works:</strong> A random AES-256 key encrypts your data (fast), then RSA-2048 encrypts that key (secure exchange). This is exactly how HTTPS protects your web traffic.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="input-group">
+                        <label>Plaintext</label>
+                        <textarea id="hybrid-plaintext" placeholder="Enter text for hybrid encryption..." rows="4"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="hybridEncrypt()">
+                            <span>&#128274;</span> Hybrid Encrypt
+                        </button>
+                        <button class="btn btn-success" onclick="hybridDecrypt()">
+                            <span>&#128275;</span> Hybrid Decrypt
+                        </button>
+                    </div>
+
+                    <div id="hybrid-result" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- ==================== RSA ASYMMETRIC ==================== -->
+            <section id="rsa" class="section">
+                <div class="section-header">
+                    <h2>RSA Asymmetric Encryption & Digital Signatures</h2>
+                    <p>Public-key cryptography for encryption and non-repudiation</p>
+                </div>
+
+                <div class="card">
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-subtab="rsa-encrypt">Encrypt/Decrypt</button>
+                        <button class="sub-tab" data-subtab="rsa-sign">Digital Signatures</button>
+                        <button class="sub-tab" data-subtab="rsa-keys">Key Management</button>
+                    </div>
+
+                    <!-- RSA Encrypt/Decrypt -->
+                    <div id="rsa-encrypt" class="sub-content active">
+                        <div class="info-banner warning">
+                            <span>&#9888;</span>
+                            <div>RSA can only encrypt small data (max ~190 bytes for RSA-2048). For larger data, use Hybrid Encryption.</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Text (max ~190 characters)</label>
+                            <textarea id="rsa-plaintext" placeholder="Enter short text..." rows="3" maxlength="190"></textarea>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="rsaEncrypt()">
+                                <span>&#128274;</span> RSA Encrypt
+                            </button>
+                            <button class="btn btn-success" onclick="rsaDecrypt()">
+                                <span>&#128275;</span> RSA Decrypt
+                            </button>
+                        </div>
+
+                        <div id="rsa-encrypt-result" class="result-box hidden"></div>
+                    </div>
+
+                    <!-- Digital Signatures -->
+                    <div id="rsa-sign" class="sub-content">
+                        <div class="input-group">
+                            <label>Message to Sign / Verify</label>
+                            <textarea id="rsa-sign-message" placeholder="Enter message for signing..." rows="3"></textarea>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="rsaSign()">
+                                <span>&#9999;</span> Sign Message
+                            </button>
+                            <button class="btn btn-success" onclick="rsaVerify()">
+                                <span>&#9989;</span> Verify Signature
+                            </button>
+                        </div>
+
+                        <div id="rsa-sign-result" class="result-box hidden"></div>
+                    </div>
+
+                    <!-- Key Management -->
+                    <div id="rsa-keys" class="sub-content">
+                        <div class="algo-selector">
+                            <label>RSA Key Size</label>
+                            <div class="radio-group">
+                                <label class="radio-card active">
+                                    <input type="radio" name="rsa-keysize" value="2048" checked>
+                                    <span class="radio-title">RSA-2048</span>
+                                    <span class="radio-desc">Standard security</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="rsa-keysize" value="4096">
+                                    <span class="radio-title">RSA-4096</span>
+                                    <span class="radio-desc">Higher security (slower)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="rsaGenerate()">
+                            <span>&#128273;</span> Generate New Key Pair
+                        </button>
+
+                        <div id="rsa-key-result" class="result-box hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CLASSICAL CIPHERS ==================== -->
+            <section id="classical" class="section">
+                <div class="section-header">
+                    <h2>Classical Ciphers (Educational)</h2>
+                    <p>Historical ciphers &mdash; demonstrating why modern cryptography was needed</p>
+                </div>
+
+                <div class="info-banner warning">
+                    <span>&#9888;</span>
+                    <div><strong>WARNING:</strong> Classical ciphers provide NO real security. They are included for educational comparison only.</div>
+                </div>
+
+                <div class="card">
+                    <div class="algo-selector">
+                        <label>Cipher</label>
+                        <div class="radio-group">
+                            <label class="radio-card active" data-algo="caesar">
+                                <input type="radio" name="classical-cipher" value="caesar" checked>
+                                <span class="radio-title">Caesar</span>
+                                <span class="radio-desc">Shift cipher (~50 BC)</span>
+                                <span class="badge badge-none">NONE</span>
+                            </label>
+                            <label class="radio-card" data-algo="vigenere">
+                                <input type="radio" name="classical-cipher" value="vigenere">
+                                <span class="radio-title">Vigen&egrave;re</span>
+                                <span class="radio-desc">Polyalphabetic (1553)</span>
+                                <span class="badge badge-weak">WEAK</span>
+                            </label>
+                            <label class="radio-card" data-algo="rail_fence">
+                                <input type="radio" name="classical-cipher" value="rail_fence">
+                                <span class="radio-title">Rail Fence</span>
+                                <span class="radio-desc">Transposition</span>
+                                <span class="badge badge-none">NONE</span>
+                            </label>
+                            <label class="radio-card" data-algo="atbash">
+                                <input type="radio" name="classical-cipher" value="atbash">
+                                <span class="radio-title">Atbash</span>
+                                <span class="radio-desc">Mirror cipher (~500 BC)</span>
+                                <span class="badge badge-none">NONE</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Text</label>
+                        <textarea id="classical-text" placeholder="Enter text..." rows="3"></textarea>
+                    </div>
+
+                    <div class="input-group" id="classical-key-group">
+                        <label id="classical-key-label">Key (Shift Value: 1-25)</label>
+                        <input type="text" id="classical-key" placeholder="3">
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="classicalEncrypt()">
+                            <span>&#128274;</span> Encrypt
+                        </button>
+                        <button class="btn btn-success" onclick="classicalDecrypt()">
+                            <span>&#128275;</span> Decrypt
+                        </button>
+                        <button class="btn btn-danger" onclick="cipherBruteForce()">
+                            <span>&#128163;</span> Brute Force Attack
+                        </button>
+                    </div>
+
+                    <div id="classical-result" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- ==================== CRYPTOGRAPHIC HASHING ==================== -->
+            <section id="hashing" class="section">
+                <div class="section-header">
+                    <h2>Cryptographic Hashing</h2>
+                    <p>One-way hash functions for integrity verification and forensic analysis</p>
+                </div>
+
+                <div class="card">
+                    <div class="input-group">
+                        <label>Input Text</label>
+                        <textarea id="hash-text" placeholder="Enter text to hash..." rows="3"></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="hashAll()">
+                            <span>&#128196;</span> Hash with All Algorithms
+                        </button>
+                    </div>
+
+                    <div id="hash-result" class="result-box hidden"></div>
+
+                    <div class="divider"></div>
+
+                    <h3 class="sub-heading">Integrity Verification</h3>
+                    <div class="input-group">
+                        <label>Text to Verify</label>
+                        <textarea id="verify-text" placeholder="Enter text to verify..." rows="2"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Expected Hash (hex)</label>
+                        <input type="text" id="verify-hash" placeholder="Paste expected SHA-256 hash...">
+                    </div>
+                    <div class="input-group">
+                        <label>Algorithm</label>
+                        <select id="verify-algo">
+                            <option value="sha256">SHA-256</option>
+                            <option value="sha512">SHA-512</option>
+                            <option value="sha3_256">SHA3-256</option>
+                            <option value="blake2b">BLAKE2b</option>
+                            <option value="md5">MD5</option>
+                            <option value="sha1">SHA-1</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-success" onclick="verifyHash()">
+                        <span>&#9989;</span> Verify Integrity
+                    </button>
+                    <div id="verify-result" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- ==================== PASSWORD ANALYZER ==================== -->
+            <section id="password" class="section">
+                <div class="section-header">
+                    <h2>Password Strength Analyzer</h2>
+                    <p>NIST SP 800-63B compliant analysis with entropy calculation and crack time estimation</p>
+                </div>
+
+                <div class="card">
+                    <div class="input-group">
+                        <label>Password to Analyze</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password-input" placeholder="Enter password to analyze...">
+                            <button class="toggle-password" onclick="togglePassword('password-input', this)">&#128065;</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="analyzePassword()">
+                        <span>&#128270;</span> Analyze Password
+                    </button>
+
+                    <div id="password-result" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- ==================== FREQUENCY ANALYSIS ==================== -->
+            <section id="frequency" class="section">
+                <div class="section-header">
+                    <h2>Frequency Analysis</h2>
+                    <p>Statistical cryptanalysis technique for breaking classical substitution ciphers</p>
+                </div>
+
+                <div class="card">
+                    <div class="input-group">
+                        <label>Text to Analyze</label>
+                        <textarea id="freq-text" placeholder="Paste encrypted or plain text for frequency analysis..." rows="5"></textarea>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="frequencyAnalysis()">
+                        <span>&#128202;</span> Analyze Frequencies
+                    </button>
+
+                    <div id="freq-result" class="result-box hidden"></div>
+                </div>
+            </section>
+
+            <!-- ==================== STEGANOGRAPHY ==================== -->
+            <section id="steganography" class="section">
+                <div class="section-header">
+                    <h2>Image Steganography</h2>
+                    <p>Hide secret messages inside images using LSB (Least Significant Bit) technique</p>
+                </div>
+
+                <div class="info-banner">
+                    <span>&#9432;</span>
+                    <div>
+                        <strong>Steganography</strong> hides the <em>existence</em> of a message, while encryption makes it <em>unreadable</em>. In digital forensics, detecting hidden data (steganalysis) is a critical skill.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-subtab="stego-encode">Hide Message</button>
+                        <button class="sub-tab" data-subtab="stego-decode">Extract Message</button>
+                        <button class="sub-tab" data-subtab="stego-analyze">Steganalysis</button>
+                    </div>
+
+                    <div id="stego-encode" class="sub-content active">
+                        <div class="input-group">
+                            <label>Carrier Image</label>
+                            <input type="file" id="stego-encode-image" accept="image/*" class="file-input">
+                        </div>
+                        <div class="input-group">
+                            <label>Secret Message</label>
+                            <textarea id="stego-message" placeholder="Enter secret message to hide..." rows="3"></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="stegoEncode()">
+                            <span>&#128444;</span> Hide Message in Image
+                        </button>
+                        <div id="stego-encode-result" class="result-box hidden"></div>
+                    </div>
+
+                    <div id="stego-decode" class="sub-content">
+                        <div class="input-group">
+                            <label>Steganographic Image</label>
+                            <input type="file" id="stego-decode-image" accept="image/png" class="file-input">
+                        </div>
+                        <button class="btn btn-success" onclick="stegoDecode()">
+                            <span>&#128270;</span> Extract Hidden Message
+                        </button>
+                        <div id="stego-decode-result" class="result-box hidden"></div>
+                    </div>
+
+                    <div id="stego-analyze" class="sub-content">
+                        <div class="input-group">
+                            <label>Image to Analyze</label>
+                            <input type="file" id="stego-analyze-image" accept="image/*" class="file-input">
+                        </div>
+                        <button class="btn btn-danger" onclick="stegoAnalyze()">
+                            <span>&#128269;</span> Run Steganalysis
+                        </button>
+                        <div id="stego-analyze-result" class="result-box hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== FILE ENCRYPTION ==================== -->
+            <section id="file-encrypt" class="section">
+                <div class="section-header">
+                    <h2>File Encryption</h2>
+                    <p>Encrypt any file type using AES-256-GCM authenticated encryption</p>
+                </div>
+
+                <div class="card">
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-subtab="file-enc">Encrypt File</button>
+                        <button class="sub-tab" data-subtab="file-dec">Decrypt File</button>
+                    </div>
+
+                    <div id="file-enc" class="sub-content active">
+                        <div class="input-group">
+                            <label>Select File to Encrypt</label>
+                            <input type="file" id="file-encrypt-input" class="file-input">
+                        </div>
+                        <button class="btn btn-primary" onclick="encryptFile()">
+                            <span>&#128274;</span> Encrypt File
+                        </button>
+                        <div id="file-encrypt-result" class="result-box hidden"></div>
+                    </div>
+
+                    <div id="file-dec" class="sub-content">
+                        <div class="input-group">
+                            <label>Encrypted Data (JSON)</label>
+                            <textarea id="file-decrypt-data" placeholder='Paste the encrypted JSON data here...' rows="5"></textarea>
+                        </div>
+                        <button class="btn btn-success" onclick="decryptFile()">
+                            <span>&#128275;</span> Decrypt File
+                        </button>
+                        <div id="file-decrypt-result" class="result-box hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== AUDIT LOG ==================== -->
+            <section id="audit" class="section">
+                <div class="section-header">
+                    <h2>Forensic Audit Log</h2>
+                    <p>Tamper-evident hash-chain audit trail of all cryptographic operations</p>
+                </div>
+
+                <div class="card">
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="loadAuditLog()">
+                            <span>&#128203;</span> Refresh Log
+                        </button>
+                        <button class="btn btn-success" onclick="verifyAuditLog()">
+                            <span>&#9989;</span> Verify Integrity
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAuditLog()">
+                            <span>&#128465;</span> Clear Log
+                        </button>
+                    </div>
+
+                    <div id="audit-result" class="result-box hidden"></div>
+                    <div id="audit-entries" class="audit-log-container"></div>
+                </div>
+            </section>
+
+            <!-- ==================== LEARN & COMPARE ==================== -->
+            <section id="learn" class="section">
+                <div class="section-header">
+                    <h2>Cryptography Reference Guide</h2>
+                    <p>Educational reference for Cybersecurity &amp; Digital Forensics students</p>
+                </div>
+
+                <div class="card learn-content">
+                    <h3>&#128218; Algorithm Comparison Matrix</h3>
+                    <div class="comparison-table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Type</th>
+                                    <th>Key Size</th>
+                                    <th>Security</th>
+                                    <th>Speed</th>
+                                    <th>Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>AES-256-GCM</strong></td>
+                                    <td>Symmetric AEAD</td>
+                                    <td>256-bit</td>
+                                    <td><span class="badge badge-high">HIGH</span></td>
+                                    <td>Very Fast</td>
+                                    <td>TLS 1.3, IPsec, SSH, Disk Encryption</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ChaCha20-Poly1305</strong></td>
+                                    <td>Symmetric AEAD</td>
+                                    <td>256-bit</td>
+                                    <td><span class="badge badge-high">HIGH</span></td>
+                                    <td>Very Fast</td>
+                                    <td>WireGuard, Google HTTPS, Mobile</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>RSA-2048</strong></td>
+                                    <td>Asymmetric</td>
+                                    <td>2048-bit</td>
+                                    <td><span class="badge badge-high">HIGH</span></td>
+                                    <td>Slow</td>
+                                    <td>Key Exchange, Digital Signatures</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hybrid (AES+RSA)</strong></td>
+                                    <td>Combined</td>
+                                    <td>256+2048</td>
+                                    <td><span class="badge badge-high">HIGH</span></td>
+                                    <td>Fast</td>
+                                    <td>TLS/HTTPS, PGP, SSH</td>
+                                </tr>
+                                <tr class="deprecated-row">
+                                    <td><strong>Caesar Cipher</strong></td>
+                                    <td>Classical Sub.</td>
+                                    <td>5-bit</td>
+                                    <td><span class="badge badge-none">NONE</span></td>
+                                    <td>Instant</td>
+                                    <td>Education only</td>
+                                </tr>
+                                <tr class="deprecated-row">
+                                    <td><strong>Vigen&egrave;re</strong></td>
+                                    <td>Classical Poly.</td>
+                                    <td>Variable</td>
+                                    <td><span class="badge badge-weak">WEAK</span></td>
+                                    <td>Instant</td>
+                                    <td>Education only</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>&#128300; Hash Algorithm Comparison</h3>
+                    <div class="comparison-table-wrapper">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Output</th>
+                                    <th>Status</th>
+                                    <th>Standard</th>
+                                    <th>Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="deprecated-row">
+                                    <td><strong>MD5</strong></td>
+                                    <td>128-bit</td>
+                                    <td><span class="badge badge-none">BROKEN</span></td>
+                                    <td>RFC 1321</td>
+                                    <td>Legacy checksums only</td>
+                                </tr>
+                                <tr class="deprecated-row">
+                                    <td><strong>SHA-1</strong></td>
+                                    <td>160-bit</td>
+                                    <td><span class="badge badge-weak">DEPRECATED</span></td>
+                                    <td>FIPS 180-4</td>
+                                    <td>Legacy (avoid)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHA-256</strong></td>
+                                    <td>256-bit</td>
+                                    <td><span class="badge badge-high">SECURE</span></td>
+                                    <td>FIPS 180-4</td>
+                                    <td>Digital Forensics, Blockchain, TLS</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHA-512</strong></td>
+                                    <td>512-bit</td>
+                                    <td><span class="badge badge-high">SECURE</span></td>
+                                    <td>FIPS 180-4</td>
+                                    <td>High-security applications</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHA3-256</strong></td>
+                                    <td>256-bit</td>
+                                    <td><span class="badge badge-high">SECURE</span></td>
+                                    <td>FIPS 202</td>
+                                    <td>Post-quantum diversity</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>BLAKE2b</strong></td>
+                                    <td>512-bit</td>
+                                    <td><span class="badge badge-high">SECURE</span></td>
+                                    <td>RFC 7693</td>
+                                    <td>Password hashing (Argon2), MACs</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>&#128736; Real-World Applications</h3>
+                    <div class="learn-grid">
+                        <div class="learn-card">
+                            <h4>&#127760; HTTPS/TLS</h4>
+                            <p>Every secure website uses hybrid encryption: RSA/ECDH for key exchange, AES-GCM or ChaCha20 for data encryption, SHA-256 for integrity.</p>
+                        </div>
+                        <div class="learn-card">
+                            <h4>&#128231; Email (PGP/GPG)</h4>
+                            <p>PGP uses RSA for key exchange, AES for message encryption, and SHA-256 for digital signatures to ensure authenticity.</p>
+                        </div>
+                        <div class="learn-card">
+                            <h4>&#128187; VPN (WireGuard)</h4>
+                            <p>Modern VPNs use ChaCha20-Poly1305 for traffic encryption, Curve25519 for key exchange, and BLAKE2 for hashing.</p>
+                        </div>
+                        <div class="learn-card">
+                            <h4>&#128270; Digital Forensics</h4>
+                            <p>SHA-256 hash verification ensures evidence integrity (chain of custody). Steganography detection reveals hidden data in seized media.</p>
+                        </div>
+                        <div class="learn-card">
+                            <h4>&#9939; Blockchain</h4>
+                            <p>Bitcoin uses SHA-256 double hashing, ECDSA for digital signatures, and Merkle trees for transaction verification.</p>
+                        </div>
+                        <div class="learn-card">
+                            <h4>&#128241; Secure Messaging</h4>
+                            <p>Signal Protocol uses AES-256-CBC, HMAC-SHA256, Curve25519, and Double Ratchet for forward secrecy.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TESTING GUIDE ==================== -->
+            <section id="guide" class="section">
+                <div class="section-header">
+                    <h2>&#128214; Complete Testing Guide</h2>
+                    <p>Step-by-step instructions to test every feature of CryptoForensics Toolkit</p>
+                </div>
+
+                <div class="card">
+                    <h3>&#128640; Starting & Stopping the Project</h3>
+                    <div style="background:#2d2640;padding:20px;border-radius:8px;margin:12px 0;font-family:var(--font-mono);font-size:13px;line-height:1.8">
+                        <div style="color:#7c74f0;margin-bottom:8px">## TO START:</div>
+                        <div style="color:#d4d0e8">1. Open Terminal / Command Prompt</div>
+                        <div style="color:#d4d0e8">2. Navigate to the project folder:</div>
+                        <div style="color:#e0b86e;margin-left:20px">cd CryptoForensics</div>
+                        <div style="color:#d4d0e8">3. Run the app:</div>
+                        <div style="color:#e0b86e;margin-left:20px">python app.py</div>
+                        <div style="color:#d4d0e8">4. Open browser and go to: <span >http://127.0.0.1:5000</span></div>
+                        <br>
+                        <div style="color:#e0436c;margin-bottom:8px">## TO STOP:</div>
+                        <div style="color:#d4d0e8">Press <span style="color:#e0436c;font-weight:bold">Ctrl + C</span> in the terminal where the server is running.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#128196; Sample Files</h3>
+                    <p style="color:var(--text-dim);margin-bottom:12px">These files are in the <code >sample_files/</code> folder inside the project:</p>
+                    <table class="compare-table">
+                        <thead><tr><th>File</th><th>Use For</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td>sample_image.png</td><td>Steganography Encode/Decode/Analyze</td><td>200x200 gradient image — use as carrier image</td></tr>
+                            <tr><td>test_photo.png</td><td>Steganography (alternative)</td><td>300x300 colored image — second test image</td></tr>
+                            <tr><td>secret_document.txt</td><td>File Encryption</td><td>Sample sensitive document to encrypt</td></tr>
+                            <tr><td>employee_data.csv</td><td>File Encryption</td><td>Sample CSV with fake PII data</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 1: Symmetric Encryption</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Symmetric Encryption" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li>Select algorithm: <strong>AES-256-GCM</strong> (recommended)</li>
+                                <li>Type in Plaintext: <code >This is my secret message for testing</code></li>
+                                <li>Type a Password: <code >MyStr0ngP@ss!</code></li>
+                                <li>Click <strong>ENCRYPT</strong> — you'll see ciphertext, nonce, salt, iterations</li>
+                                <li>Click <strong>DECRYPT</strong> — original text appears back</li>
+                                <li>Try changing algorithm to <strong>ChaCha20</strong> or <strong>Fernet</strong> and repeat</li>
+                                <li>Try decrypting with wrong password — it should fail with error</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 2: Hybrid Encryption (AES + RSA)</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Hybrid (AES+RSA)" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li>Type in Plaintext: <code >Top secret hybrid encrypted message</code></li>
+                                <li>Click <strong>ENCRYPT</strong> — see ciphertext + encrypted AES key + nonce</li>
+                                <li>Click <strong>DECRYPT</strong> — original message restored</li>
+                                <li>Note: No password needed! RSA key pair auto-generated on server start</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 3: RSA Asymmetric</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "RSA Asymmetric" in sidebar</p>
+                            <p style="color:var(--accent-teal);margin:8px 0">This has 3 sub-tabs: Encrypt/Decrypt, Sign/Verify, Key Management</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li><strong>Encrypt tab:</strong> Type <code >RSA test message</code> → click ENCRYPT → then DECRYPT</li>
+                                <li>Note: RSA can only encrypt short text (max ~190 chars for RSA-2048)</li>
+                                <li><strong>Sign tab:</strong> Type <code >I authorize this transaction</code> → click SIGN → see digital signature</li>
+                                <li>Click <strong>VERIFY</strong> — should say "Valid"</li>
+                                <li>Change the message text slightly → click VERIFY again — should say "Invalid" (tamper detected!)</li>
+                                <li><strong>Keys tab:</strong> Click GENERATE NEW KEY PAIR → see public/private keys in PEM format</li>
+                                <li>Try both RSA-2048 and RSA-4096 sizes</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 4: Classical Ciphers</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Classical Ciphers" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li><strong>Caesar:</strong> Select Caesar → Key: <code >3</code> → Text: <code >HELLO WORLD</code> → ENCRYPT → see "KHOOR ZRUOG"</li>
+                                <li>Click <strong>DECRYPT</strong> with same key to get original back</li>
+                                <li>Click <strong>BRUTE FORCE</strong> — see all 25 possible decryptions!</li>
+                                <li><strong>Vigenère:</strong> Select Vigenère → Key: <code >SECRET</code> → Text: <code >ATTACK AT DAWN</code> → ENCRYPT</li>
+                                <li><strong>Rail Fence:</strong> Select Rail Fence → Key: <code >3</code> → Text: <code >HELLO WORLD</code> → ENCRYPT</li>
+                                <li><strong>Atbash:</strong> Select Atbash (no key needed) → Text: <code >HELLO</code> → ENCRYPT → see "SVOOL"</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 5: Cryptographic Hashing</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Cryptographic Hashing" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li>Type text: <code >Hello World</code></li>
+                                <li>Click <strong>HASH WITH ALL ALGORITHMS</strong> — see MD5, SHA-1, SHA-256, SHA-512, SHA3-256, BLAKE2b results</li>
+                                <li>Notice the security status: MD5 says "BROKEN", SHA-1 says "DEPRECATED", SHA-256+ says "SECURE"</li>
+                                <li><strong>Integrity Check tab:</strong></li>
+                                <li>Copy any hash from above → paste in Expected Hash field</li>
+                                <li>Type the same text → select matching algorithm → click VERIFY → should say ✅ Match</li>
+                                <li>Change one letter in the text → VERIFY again → ❌ Mismatch (proves even 1 char changes the entire hash!)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 6: Password Analyzer</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Password Analyzer" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li>Try weak password: <code >password123</code> → click ANALYZE → see low score, warnings</li>
+                                <li>Try medium password: <code >MyDog$Name42</code> → see improvement</li>
+                                <li>Try strong password: <code >X#9kL$mP2@vR!nQ7</code> → see high score, all checks pass</li>
+                                <li>Observe: entropy bits, crack time estimates, NIST compliance, character analysis</li>
+                                <li>Try common password: <code >qwerty</code> → see it flagged as common password</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 7: Frequency Analysis</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Frequency Analysis" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li>Paste a long English text (copy a paragraph from Wikipedia)</li>
+                                <li>Or try: <code >The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet at least once.</code></li>
+                                <li>Click <strong>ANALYZE FREQUENCY</strong> — see bar chart of letter distribution</li>
+                                <li>In English, E should be most frequent, followed by T, A, O, I, N</li>
+                                <li>This tool is used in cryptanalysis to break substitution ciphers!</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 8: Image Steganography</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Steganography" in sidebar</p>
+                            <p style="color:var(--accent-teal);margin:8px 0">Use files from: <code >sample_files/</code> folder in the project</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li><strong>Encode tab:</strong> Click "Choose File" → select <code >sample_files/sample_image.png</code></li>
+                                <li>Type secret message: <code >This message is hidden inside the image!</code></li>
+                                <li>Click <strong>HIDE MESSAGE</strong> → download the stego image (save it!)</li>
+                                <li><strong>Decode tab:</strong> Click "Choose File" → select the <strong>stego image you just downloaded</strong></li>
+                                <li>Click <strong>EXTRACT MESSAGE</strong> → your hidden message appears!</li>
+                                <li><strong>Analyze tab:</strong> Upload original image → click ANALYZE → see "low suspicion"</li>
+                                <li>Upload the stego image → click ANALYZE → should show higher suspicion (chi-square detection)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 9: File Encryption</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "File Encryption" in sidebar</p>
+                            <p style="color:var(--accent-teal);margin:8px 0">Use files from: <code >sample_files/</code> folder in the project</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li><strong>Encrypt tab:</strong> Click "Choose File" → select <code >sample_files/secret_document.txt</code></li>
+                                <li>Click <strong>ENCRYPT FILE</strong> → see encryption result with algorithm, key size</li>
+                                <li>Click <strong>"Download Encrypted JSON"</strong> → saves encrypted file as JSON</li>
+                                <li><strong>Decrypt tab:</strong> Open the downloaded JSON file in a text editor</li>
+                                <li>Copy ALL the JSON content → paste it in the text area</li>
+                                <li>Click <strong>DECRYPT FILE</strong> → original file downloads back!</li>
+                                <li>Try with <code >sample_files/employee_data.csv</code> too</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 10: Forensic Audit Log</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Audit Log" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li>First, perform some operations — encrypt texts, hash, analyze passwords, etc.</li>
+                                <li>Come back to Audit Log → click <strong>LOAD AUDIT LOG</strong></li>
+                                <li>See every operation logged with: ID, operation type, algorithm, status, timestamp</li>
+                                <li>Click <strong>VERIFY INTEGRITY</strong> — checks the SHA-256 hash chain</li>
+                                <li>If no one tampered with the log file, it says "VERIFIED" with green</li>
+                                <li>This is like a blockchain — each entry's hash depends on the previous entry!</li>
+                                <li>Click <strong>CLEAR LOG</strong> to reset (asks for confirmation)</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#9989; Feature 11: Learn & Compare</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr">
+                        <div class="learn-card">
+                            <p><strong>Navigate:</strong> Click "Learn & Compare" in sidebar</p>
+                            <ol style="color:var(--text-dim);line-height:2">
+                                <li>Browse the comparison tables for symmetric, asymmetric, and hash algorithms</li>
+                                <li>Read about real-world applications (HTTPS, PGP, VPN, Blockchain, etc.)</li>
+                                <li>This is a reference section — no interaction needed</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="border-color:var(--primary)">
+                    <h3>&#127942; Pro Tips for Demonstration</h3>
+                    <div class="learn-grid" style="grid-template-columns:1fr 1fr">
+                        <div class="learn-card">
+                            <h4 style="color:var(--primary)">Best Demo Order</h4>
+                            <ol style="color:var(--text-dim);line-height:1.8;font-size:13px">
+                                <li>Start with Classical Ciphers (easy to understand)</li>
+                                <li>Show Caesar Brute Force attack</li>
+                                <li>Move to Symmetric (modern AES)</li>
+                                <li>Show Hybrid (industry standard)</li>
+                                <li>Demo Hashing + Integrity Check</li>
+                                <li>Password Analyzer (everyone relates)</li>
+                                <li>Steganography (wow factor!)</li>
+                                <li>File Encryption (practical use)</li>
+                                <li>Audit Log verification (forensics)</li>
+                                <li>End with Learn & Compare (academic)</li>
+                            </ol>
+                        </div>
+                        <div class="learn-card">
+                            <h4 style="color:var(--accent-cyan)">Key Talking Points</h4>
+                            <ul style="color:var(--text-dim);line-height:1.8;font-size:13px">
+                                <li>PBKDF2 with 600K iterations prevents brute force</li>
+                                <li>AES-GCM provides both confidentiality AND integrity</li>
+                                <li>Hybrid encryption = how HTTPS actually works</li>
+                                <li>Hash chain in audit log = same concept as blockchain</li>
+                                <li>Chi-square steganalysis detects hidden data statistically</li>
+                                <li>NIST compliance shows industry awareness</li>
+                                <li>Classical cipher analysis shows cryptanalysis skills</li>
+                                <li>20+ REST API endpoints = production architecture</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
